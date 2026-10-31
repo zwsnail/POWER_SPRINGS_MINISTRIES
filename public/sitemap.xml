@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
+  <!-- Home Page -->
+  <url>
+    <loc>https://powerspring.org/</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://powerspring.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://powerspring.org/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://powerspring.org/" />
+    <image:image>
+      <image:loc>https://powerspring.org/images/gallery/power-spring-florida-winter-sunshine-trip.jpg</image:loc>
+      <image:title>Power Spring Ministries Community Care | 能量泉社区关怀</image:title>
+    </image:image>
+  </url>
+
+  <!-- About Us Page -->
+  <url>
+    <loc>https://powerspring.org/about</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://powerspring.org/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://powerspring.org/about" />
+    <image:image>
+      <image:loc>https://powerspring.org/images/gallery/power-spring-pastoral-counseling-development-meeting.jpg</image:loc>
+      <image:title>Power Spring Mission &amp; Pastoral Leadership | 能量泉使命与辅导同工</image:title>
+    </image:image>
+  </url>
+
+  <!-- Ministries Page -->
+  <url>
+    <loc>https://powerspring.org/ministries</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://powerspring.org/ministries" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://powerspring.org/ministries" />
+    <image:image>
+      <image:loc>https://powerspring.org/images/gallery/power-spring-visiting-scholars-fellowship-dumpling-meal.jpg</image:loc>
+      <image:title>Visiting Scholars Fellowship Dinner | 访问学者水饺温馨家宴</image:title>
+    </image:image>
+  </url>
+
+  <!-- Photo Gallery Page -->
+  <url>
+    <loc>https://powerspring.org/gallery</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://powerspring.org/gallery" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://powerspring.org/gallery" />
+    <image:image>
+      <image:loc>https://powerspring.org/images/gallery/power-spring-lake-michigan-great-lake-baptism.jpg</image:loc>
+      <image:title>Lake Michigan Baptism | 密歇根大湖洗礼</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://powerspring.org/images/gallery/power-spring-beautiful-moms-mutual-support.jpg</image:loc>
+      <image:title>Beautiful Moms Mutual Support | 美丽妈妈互助支持小组</image:title>
+    </image:image>
+  </url>
+
+  <!-- Contact Us Page -->
+  <url>
+    <loc>https://powerspring.org/contact</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://powerspring.org/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://powerspring.org/contact" />
+  </url>
+
+  <!-- Terms & Policies Page -->
+  <url>
+    <loc>https://powerspring.org/terms</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Privacy Policy Page -->
+  <url>
+    <loc>https://powerspring.org/privacy</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+</urlset>

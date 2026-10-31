@@ -45,6 +45,37 @@ function TitleUpdater({ language }: { language: Language }) {
       : `${pageTitlesEn[path] || 'Page'} | Power Spring Ministries INC`;
 
     document.title = title;
+
+    // Dynamic meta description for SPA SEO
+    const pageDescriptionsZh: Record<string, string> = {
+      '/': '能量泉（Power Spring Ministries）501(c)(3)非营利机构，为中国留学生、学者、家庭及新移民提供机场接送、临时与长者住宿、食物银行、道路救援与身心辅导。',
+      '/about': '了解能量泉官方使命宣言、SSFI核心服务群体、三阶段赋能路径与非营利机构资质。',
+      '/ministries': '能量泉五大关怀事工：临时应急安居、爱心餐饮与食物银行、出行保障与车辆捐赠援助、社区生活融入及身心健康关怀。',
+      '/gallery': '能量泉事工活动剪影纪实：包括大湖洗礼、学者家宴、美丽妈妈小组、科技AI创业论坛及长者探访。',
+      '/contact': '联系能量泉负责人 Peter Qu，咨询事工救助、临时安居申请、车辆物资捐赠及志愿者参与。',
+      '/terms': '能量泉非营利机构服务条款、免责声明、捐赠退款政策与合规信息。',
+      '/privacy': '能量泉隐私保护政策与 Google Analytics 统计说明。',
+      '/donate/thank-you': '感谢您对能量泉社区关怀事工的爱心支持与奉献。',
+    };
+    const pageDescriptionsEn: Record<string, string> = {
+      '/': 'Power Spring Ministries is a 501(c)(3) public charity dedicated to serving overseas Chinese students, scholars, families, and immigrants with comprehensive support.',
+      '/about': 'Discover Power Spring Ministries mission statement, SSFI focus, three-stage empowerment pathway, and 501(c)(3) non-profit governance.',
+      '/ministries': 'Explore our five core community programs: emergency housing, food pantry, mobility support, community integration, and pastoral counseling.',
+      '/gallery': 'Photo archive of Power Spring in action: Great Lake baptism, scholar meals, Beautiful Moms, and cross-cultural fellowships.',
+      '/contact': 'Get in touch with Executive Director Peter Qu for service inquiries, temporary lodging, vehicle donations, and volunteer partnerships.',
+      '/terms': 'Review terms of service, legal disclaimers, and donation policies for Power Spring Ministries INC.',
+      '/privacy': 'Read about our privacy protections and analytics disclosures.',
+      '/donate/thank-you': 'Heartfelt gratitude for your generous donation to Power Spring Ministries.',
+    };
+
+    const desc = language === 'zh'
+      ? pageDescriptionsZh[path] || pageDescriptionsZh['/']
+      : pageDescriptionsEn[path] || pageDescriptionsEn['/'];
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', desc);
+    }
   }, [location.pathname, language]);
 
   return null;

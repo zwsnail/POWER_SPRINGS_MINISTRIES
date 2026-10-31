@@ -1,0 +1,14 @@
+# robots.txt for Power Spring Ministries INC
+# Official Website: https://powerspring.org
+# Contact: peterqu@powerspring.org
+
+User-agent: *
+Allow: /
+Disallow: /donate/thank-you
+Disallow: /*?*category=
+
+# Friendly crawl rate
+Crawl-delay: 1
+
+# XML Sitemap Index
+Sitemap: https://powerspring.org/sitemap.xml
