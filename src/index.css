@@ -225,3 +225,55 @@ html {
 .border-accent-subtle {
   border-color: var(--color-accent-border);
 }
+
+/* ==========================================================================
+   🌿 如水流般自然舒缓、徐徐浮现的“呼吸感”平滑滚动淡入 (Organic Breath Scroll-Reveal)
+   参数规范：
+   - 位移与透明度：初始 opacity: 0; translateY: 22px；触发时恢复 opacity: 1; translateY: 0
+   - 缓动曲线与时长：0.85s / 0.88s, cubic-bezier(0.16, 1, 0.3, 1) 缓出曲线，温和柔顺无急刹
+   - 特殊引语/金句：搭配高斯模糊渐退 (blur(4.5px) -> blur(0))
+   - 无障碍降级：prefers-reduced-motion: reduce 立即显示
+   ========================================================================== */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition-property: opacity, transform;
+  transition-duration: 0.85s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 特殊引语与诗意金句模糊消退变体 */
+.reveal-on-scroll-blur {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4.5px);
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.88s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-on-scroll-blur.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+/* 兼容 prefers-reduced-motion: reduce，对开启减弱动态效果的用户优雅降级（直接显示无位移） */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll-blur {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+

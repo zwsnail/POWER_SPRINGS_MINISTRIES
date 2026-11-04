@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { CrossOliveDivider, ChristianCrossMotif } from '../components/WaterMotifs';
 import { ORGANIZATION_DETAILS } from '../config/organization';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 interface TermsPageProps {
   language: Language;
@@ -64,92 +65,97 @@ export const TermsPage: React.FC<TermsPageProps> = ({ language }) => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Institutional Integrity & Legal Verification Notice */}
-          <div className="bg-white border border-slate-200 rounded-xs p-5 sm:p-6 mb-8 space-y-4 shadow-2xs">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xs bg-slate-900 text-white flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-accent-theme" />
+          <ScrollReveal delay={0}>
+            <div className="bg-white border border-slate-200 rounded-xs p-5 sm:p-6 mb-8 space-y-4 shadow-2xs">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xs bg-slate-900 text-white flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-5 h-5 text-accent-theme" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-bold text-slate-900 text-base">
+                      {ORGANIZATION_DETAILS.legalName}
+                    </h3>
+                    <p className="text-xs text-slate-500 font-medium">
+                      {language === 'zh' 
+                        ? '美国国税局 501(c)(3) 正式注册非营利公共慈善机构 · 能量泉' 
+                        : 'IRS-Recognized 501(c)(3) Non-Profit Public Charity · Power Spring Ministries'}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-serif font-bold text-slate-900 text-base">
-                    {ORGANIZATION_DETAILS.legalName}
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium">
-                    {language === 'zh' 
-                      ? '美国国税局 501(c)(3) 正式注册非营利公共慈善机构 · 能量泉' 
-                      : 'IRS-Recognized 501(c)(3) Non-Profit Public Charity · Power Spring Ministries'}
-                  </p>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xs border border-slate-200">
+                    <span className="text-slate-500 font-sans font-medium">{language === 'zh' ? '机构代码' : 'Charity ID'}:</span>
+                    <span className="font-bold text-slate-900">{ORGANIZATION_DETAILS.charityId}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xs border border-slate-200">
+                    <Mail className="w-3.5 h-3.5 text-primary-theme shrink-0" />
+                    <span className="truncate break-all">{ORGANIZATION_DETAILS.contactEmail}</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-2 text-xs font-mono text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xs border border-slate-200">
-                  <span className="text-slate-500 font-sans font-medium">{language === 'zh' ? '机构代码' : 'Charity ID'}:</span>
-                  <span className="font-bold text-slate-900">{ORGANIZATION_DETAILS.charityId}</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{language === 'zh' ? '法定注册地址:' : 'Registered Physical Address:'}</span>
+                  <span className="font-mono text-slate-700 font-medium">{ORGANIZATION_DETAILS.address.fullFormatted}</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xs border border-slate-200">
-                  <Mail className="w-3.5 h-3.5 text-primary-theme shrink-0" />
-                  <span className="truncate break-all">{ORGANIZATION_DETAILS.contactEmail}</span>
+                <div className="flex items-center gap-1.5 text-slate-500">
+                  <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{language === 'zh' ? '官方主域名:' : 'Official Primary Domain:'}</span>
+                  <span className="font-mono text-slate-700 font-medium">{ORGANIZATION_DETAILS.officialDomain}</span>
                 </div>
               </div>
             </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-              <div className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span>{language === 'zh' ? '法定注册地址:' : 'Registered Physical Address:'}</span>
-                <span className="font-mono text-slate-700 font-medium">{ORGANIZATION_DETAILS.address.fullFormatted}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-slate-500">
-                <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span>{language === 'zh' ? '官方主域名:' : 'Official Primary Domain:'}</span>
-                <span className="font-mono text-slate-700 font-medium">{ORGANIZATION_DETAILS.officialDomain}</span>
-              </div>
-            </div>
-          </div>
+          </ScrollReveal>
 
           {/* Tab Selector */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-8 border-b border-slate-200 pb-3">
-            <button
-              onClick={() => setActiveTab('terms')}
-              className={`px-3 sm:px-4 py-2 rounded-xs text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === 'terms'
-                  ? 'bg-slate-900 text-white shadow-2xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
-              }`}
-            >
-              <FileText className="w-4 h-4 shrink-0" />
-              <span>{language === 'zh' ? '服务条款与免责声明' : 'Terms & Disclaimers'}</span>
-            </button>
+          <ScrollReveal delay={80}>
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-8 border-b border-slate-200 pb-3">
+              <button
+                onClick={() => setActiveTab('terms')}
+                className={`px-3 sm:px-4 py-2 rounded-xs text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+                  activeTab === 'terms'
+                    ? 'bg-slate-900 text-white shadow-2xs'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                }`}
+              >
+                <FileText className="w-4 h-4 shrink-0" />
+                <span>{language === 'zh' ? '服务条款与免责声明' : 'Terms & Disclaimers'}</span>
+              </button>
 
-            <button
-              onClick={() => setActiveTab('donation')}
-              className={`px-3 sm:px-4 py-2 rounded-xs text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === 'donation'
-                  ? 'bg-slate-900 text-white shadow-2xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
-              }`}
-            >
-              <Heart className="w-4 h-4 shrink-0" />
-              <span>{language === 'zh' ? '爱心捐赠与相关政策' : 'Donation & Giving Policies'}</span>
-            </button>
+              <button
+                onClick={() => setActiveTab('donation')}
+                className={`px-3 sm:px-4 py-2 rounded-xs text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+                  activeTab === 'donation'
+                    ? 'bg-slate-900 text-white shadow-2xs'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                }`}
+              >
+                <Heart className="w-4 h-4 shrink-0" />
+                <span>{language === 'zh' ? '爱心捐赠与相关政策' : 'Donation & Giving Policies'}</span>
+              </button>
 
-            <button
-              onClick={() => setActiveTab('privacy')}
-              className={`px-3 sm:px-4 py-2 rounded-xs text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === 'privacy'
-                  ? 'bg-slate-900 text-white shadow-2xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
-              }`}
-            >
-              <Lock className="w-4 h-4 shrink-0" />
-              <span>{language === 'zh' ? '隐私政策与 GA4 统计说明' : 'Privacy & GA4 Policy'}</span>
-            </button>
-          </div>
+              <button
+                onClick={() => setActiveTab('privacy')}
+                className={`px-3 sm:px-4 py-2 rounded-xs text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+                  activeTab === 'privacy'
+                    ? 'bg-slate-900 text-white shadow-2xs'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                }`}
+              >
+                <Lock className="w-4 h-4 shrink-0" />
+                <span>{language === 'zh' ? '隐私政策与 GA4 统计说明' : 'Privacy & GA4 Policy'}</span>
+              </button>
+            </div>
+          </ScrollReveal>
 
           {/* TAB 1: Terms & Disclaimers */}
           {activeTab === 'terms' && (
-            <div className="bg-white border border-slate-200 rounded-xs p-6 sm:p-10 space-y-8 shadow-xs">
+            <ScrollReveal key="terms" delay={120}>
+              <div className="bg-white border border-slate-200 rounded-xs p-6 sm:p-10 space-y-8 shadow-xs">
               <div>
                 <h2 className="font-serif font-bold text-2xl text-slate-900 mb-2">
                   {language === 'zh' ? '服务条款与法律免责声明 (Terms of Service & Legal Disclaimers)' : 'Terms of Service & Legal Disclaimers'}
@@ -295,11 +301,13 @@ export const TermsPage: React.FC<TermsPageProps> = ({ language }) => {
               </div>
 
             </div>
+            </ScrollReveal>
           )}
 
           {/* TAB 2: Non-Profit Donation & 501(c)(3) Policies */}
           {activeTab === 'donation' && (
-            <div className="bg-white border border-slate-200 rounded-xs p-6 sm:p-10 space-y-8 shadow-xs">
+            <ScrollReveal key="donation" delay={120}>
+              <div className="bg-white border border-slate-200 rounded-xs p-6 sm:p-10 space-y-8 shadow-xs">
               <div>
                 <h2 className="font-serif font-bold text-2xl text-slate-900 mb-2">
                   {language === 'zh' ? '爱心捐赠须知与相关说明' : 'Giving & Donation Policies'}
@@ -415,11 +423,13 @@ export const TermsPage: React.FC<TermsPageProps> = ({ language }) => {
               </div>
 
             </div>
+            </ScrollReveal>
           )}
 
           {/* TAB 3: Privacy Policy & Google Analytics (GA4) */}
           {activeTab === 'privacy' && (
-            <div className="bg-white border border-slate-200 rounded-xs p-6 sm:p-10 space-y-8 shadow-xs">
+            <ScrollReveal key="privacy" delay={120}>
+              <div className="bg-white border border-slate-200 rounded-xs p-6 sm:p-10 space-y-8 shadow-xs">
               <div>
                 <h2 className="font-serif font-bold text-2xl text-slate-900 mb-2">
                   {language === 'zh' ? '隐私政策与数据保护声明 (Privacy Policy & Analytics)' : 'Privacy Policy & Analytics Disclosure'}
@@ -516,6 +526,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ language }) => {
               </div>
 
             </div>
+            </ScrollReveal>
           )}
 
 

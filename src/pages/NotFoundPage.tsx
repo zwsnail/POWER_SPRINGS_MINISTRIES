@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Home, ArrowLeft } from 'lucide-react';
 import { Language } from '../types';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 interface NotFoundPageProps {
   language: Language;
@@ -10,7 +11,7 @@ interface NotFoundPageProps {
 export const NotFoundPage: React.FC<NotFoundPageProps> = ({ language }) => {
   return (
     <div className="min-h-[60vh] flex items-center justify-center py-20 px-4">
-      <div className="max-w-md w-full text-center space-y-5">
+      <ScrollReveal delay={0} className="max-w-md w-full text-center space-y-5">
         <div className="w-20 h-20 rounded-3xl bg-primary-light-theme text-primary-theme flex items-center justify-center mx-auto text-3xl font-black">
           404
         </div>
@@ -31,7 +32,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ language }) => {
             <span>{language === 'zh' ? '返回网站首页' : 'Back to Home'}</span>
           </Link>
         </div>
-      </div>
+      </ScrollReveal>
     </div>
   );
 };

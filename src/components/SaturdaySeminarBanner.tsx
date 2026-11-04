@@ -3,6 +3,7 @@ import { translations } from '../locales/translations';
 import { Language } from '../types';
 import { APP_IMAGES } from '../assets/images';
 import { Video, ArrowRight, Shield } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 interface SaturdaySeminarBannerProps {
   language: Language;
@@ -26,49 +27,59 @@ export const SaturdaySeminarBanner: React.FC<SaturdaySeminarBannerProps> = ({
         
         {/* Title, Subtitle & Description - Centered */}
         <div className="space-y-4 max-w-3xl mx-auto flex flex-col items-center text-center">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight text-center">
-            {s.title}
-          </h2>
+          <ScrollReveal delay={0}>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight leading-tight text-center">
+              {s.title}
+            </h2>
+          </ScrollReveal>
 
-          <p className="text-accent-theme font-serif text-sm sm:text-base font-medium text-center">
-            {s.subtitle}
-          </p>
+          <ScrollReveal delay={80}>
+            <p className="text-accent-theme font-serif text-sm sm:text-base font-medium text-center">
+              {s.subtitle}
+            </p>
+          </ScrollReveal>
 
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-light text-center">
-            {s.desc}
-          </p>
+          <ScrollReveal delay={140}>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-light text-center">
+              {s.desc}
+            </p>
+          </ScrollReveal>
 
           {/* 3 bullet features - Centered Row */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-2 text-xs sm:text-sm text-slate-300 font-light">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-theme shrink-0" />
-              <span>{s.scheduleTime}</span>
+          <ScrollReveal delay={200}>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-2 text-xs sm:text-sm text-slate-300 font-light">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-theme shrink-0" />
+                <span>{s.scheduleTime}</span>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-theme shrink-0" />
+                <span>{s.attendeeCount}</span>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-theme shrink-0" />
+                <span>{language === 'zh' ? '免费开放 · 严格保密' : 'Free & Confidential'}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-theme shrink-0" />
-              <span>{s.attendeeCount}</span>
-            </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-theme shrink-0" />
-              <span>{language === 'zh' ? '免费开放 · 严格保密' : 'Free & Confidential'}</span>
-            </div>
-          </div>
+          </ScrollReveal>
 
           {/* Centered CTA Button */}
-          <div className="pt-2">
-            <button
-              onClick={onJoinZoom}
-              className="btn-accent px-7 py-3 rounded-xs text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-accent-theme/20 transition-all mx-auto"
-            >
-              <Video className="w-4 h-4" />
-              <span>{s.btnJoin}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+          <ScrollReveal delay={260}>
+            <div className="pt-2">
+              <button
+                onClick={onJoinZoom}
+                className="btn-accent px-7 py-3 rounded-xs text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-accent-theme/20 transition-all mx-auto"
+              >
+                <Video className="w-4 h-4" />
+                <span>{s.btnJoin}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </ScrollReveal>
         </div>
 
         {/* Framed Archival Illustration - Centered Below */}
-        <div className="w-full max-w-2xl mx-auto mt-10 sm:mt-12">
+        <ScrollReveal delay={300} className="w-full max-w-2xl mx-auto mt-10 sm:mt-12">
           <div className="relative rounded-[8px] overflow-hidden border border-white/10 bg-slate-900 shadow-2xl">
             <img
               src={APP_IMAGES.counseling}
@@ -93,7 +104,7 @@ export const SaturdaySeminarBanner: React.FC<SaturdaySeminarBannerProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
       </div>
     </section>
