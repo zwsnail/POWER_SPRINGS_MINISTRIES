@@ -93,7 +93,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                       title={language === 'zh' ? `${item.titleZh} (${item.categoryZh})` : `${item.titleEn} (${item.categoryEn})`}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="w-full h-full object-cover object-[center_25%] transition-transform duration-300 group-hover:scale-[1.02]"
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -147,7 +147,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
               <X className="w-4 h-4" />
             </button>
 
-            <div className="h-64 sm:h-80 md:h-96 w-full bg-slate-100 border-b border-slate-200">
+            <div className="h-64 sm:h-80 md:h-[28rem] w-full bg-slate-950 border-b border-slate-200 flex items-center justify-center">
               <img
                 src={previewItem.image}
                 alt={language === 'zh' 
@@ -156,7 +156,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 title={language === 'zh' ? previewItem.titleZh : previewItem.titleEn}
                 loading="eager"
                 decoding="async"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />
             </div>

@@ -12,7 +12,6 @@ import heroCommunityImg from './hero_community_1788301806468.jpg';
 import counselingImg from './counseling_care_1788301818537.jpg';
 import foodPantryImg from './food_pantry_1788301830293.jpg';
 import carRoadsideImg from './car_roadside_1788301840866.jpg';
-import englishTaxImg from './english_tax_1788301851307.jpg';
 import housingShelterImg from './housing_shelter_1788301862128.jpg';
 
 export const APP_IMAGES = {
@@ -21,7 +20,8 @@ export const APP_IMAGES = {
   // 核心事工：暖心餐饮与查经聚会（真实照片：为访问学者家属及医学博士包水饺聚餐）
   meals: '/images/gallery/power-spring-visiting-scholars-fellowship-dumpling-meal.jpg',
   mobility: carRoadsideImg,
-  englishTax: englishTaxImg,
+  // 核心事工：英语会话与生活报税融入（真实照片：美籍资深同工带领沉浸式英文交流学习）
+  englishTax: '/images/gallery/power-spring-cross-cultural-bible-study.jpg',
   // 核心事工与周六讲座：心灵关怀与辅导研讨会（真实照片：同工研讨餐会策划心灵辅导体系）
   counseling: '/images/gallery/power-spring-pastoral-counseling-development-meeting.jpg',
   // 额外图集占位或备用
@@ -29,7 +29,7 @@ export const APP_IMAGES = {
   shelterCozy: housingShelterImg,
   zoomCounseling: '/images/gallery/power-spring-pastoral-counseling-development-meeting.jpg',
   vehicleRescue: carRoadsideImg,
-  englishClub: englishTaxImg,
+  englishClub: '/images/gallery/power-spring-cross-cultural-bible-study.jpg',
 
   // 爱心图集真实照片与占位对照
   galleryEntrepreneurshipForum: '/images/gallery/entrepreneurship_forum.svg',
@@ -49,5 +49,31 @@ export const APP_IMAGES = {
   galleryBibleStudy: '/images/gallery/power-spring-cross-cultural-bible-study.jpg',
   // 已替换为真实社区活动照片 (华人妈妈与家庭温馨互助支持聚会)
   galleryBeautifulMoms: '/images/gallery/power-spring-beautiful-moms-mutual-support.jpg',
+
+  // 新增真实社区活动照片（由用户提供，共23张）
+  galleryBroZhouStorage: '/images/gallery/power-spring-bro-zhou-lodging-storage-build.jpg',
+  galleryHostingSisterWu: '/images/gallery/power-spring-hosting-sister-wu-chicago-conference.jpg',
+  galleryWeiOrganicVege: '/images/gallery/power-spring-wei-organic-vegetables-garden.jpg',
+  galleryHomeGardenPoleBeans: '/images/gallery/power-spring-home-garden-pole-beans-fellowship-meal.jpg',
+  galleryWelcomingLuoDinner: '/images/gallery/power-spring-welcoming-luo-grand-dinner.jpg',
+  galleryFarewellRenShang: '/images/gallery/power-spring-farewell-dinner-ren-shang-family.jpg',
+  galleryAlexKarenInterview: '/images/gallery/power-spring-taking-alex-karen-job-interview.jpg',
+  galleryDrLiFamilyCounseling: '/images/gallery/power-spring-dr-li-family-counseling-seminar.jpg',
+  gallerySunnyLilyCounseling: '/images/gallery/power-spring-home-counseling-sunny-lily-lincolnshire.jpg',
+  galleryCeoSteveMentorship: '/images/gallery/power-spring-ceo-steve-career-development-mentorship.jpg',
+  galleryPreThanksgiving: '/images/gallery/power-spring-coworker-presiding-pre-thanksgiving-fellowship.jpg',
+  galleryFridayFellowship: '/images/gallery/power-spring-friday-evening-community-fellowship-sharing.jpg',
+  galleryGospelCamp: '/images/gallery/power-spring-gospel-camp-with-speaker-group.jpg',
+  galleryLFamilyBaptismPrayer: '/images/gallery/power-spring-l-family-prayer-baptism-july-26.jpg',
+  galleryElderDiPrayer: '/images/gallery/power-spring-elder-di-blessing-prayer-fellowship.jpg',
+  galleryNurturedByMentors: '/images/gallery/power-spring-nurtured-by-community-elders-mentors.jpg',
+  galleryPrinceReunion: '/images/gallery/power-spring-prince-born-here-and-returned-reunion.jpg',
+  galleryMiraculousRescue: '/images/gallery/power-spring-miraculous-rescue-hospital-recovery-fellowship.jpg',
+  gallerySisterLiBaptism: '/images/gallery/power-spring-sister-li-baptized-by-rev-chen-lake-michigan.jpg',
+  galleryWeddingBlessing: '/images/gallery/power-spring-wedding-blessing-moved-the-bride-chicago.jpg',
+  galleryLeadershipSummit: '/images/gallery/power-spring-chinese-leadership-summit-student-response.jpg',
+  gallerySundaySmallGroup: '/images/gallery/power-spring-sunday-small-group-scripture-study.jpg',
+  galleryVisitingDoctors: '/images/gallery/power-spring-visiting-doctors-and-friends-dinner.jpg',
+
   galleryPlaceholder: '/images/gallery/placeholder_blank.svg',
 };
