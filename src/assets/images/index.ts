@@ -12,11 +12,9 @@ import heroCommunityImg from './hero_community_1788301806468.jpg';
 import counselingImg from './counseling_care_1788301818537.jpg';
 import foodPantryImg from './food_pantry_1788301830293.jpg';
 import carRoadsideImg from './car_roadside_1788301840866.jpg';
-import housingShelterImg from './housing_shelter_1788301862128.jpg';
-
 export const APP_IMAGES = {
   hero: heroCommunityImg,
-  housing: housingShelterImg,
+  housing: '/images/gallery/power-spring-student-temporary-housing.jpg',
   // 核心事工：暖心餐饮与查经聚会（真实照片：为访问学者家属及医学博士包水饺聚餐）
   meals: '/images/gallery/power-spring-visiting-scholars-fellowship-dumpling-meal.jpg',
   mobility: carRoadsideImg,
@@ -26,7 +24,7 @@ export const APP_IMAGES = {
   counseling: '/images/gallery/power-spring-pastoral-counseling-development-meeting.jpg',
   // 额外图集占位或备用
   communityPantry: '/images/gallery/power-spring-visiting-scholars-fellowship-dumpling-meal.jpg',
-  shelterCozy: housingShelterImg,
+  shelterCozy: '/images/gallery/power-spring-student-temporary-housing.jpg',
   zoomCounseling: '/images/gallery/power-spring-pastoral-counseling-development-meeting.jpg',
   vehicleRescue: carRoadsideImg,
   englishClub: '/images/gallery/power-spring-cross-cultural-bible-study.jpg',

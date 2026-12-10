@@ -105,11 +105,11 @@ export const Footer: React.FC<FooterProps> = ({
               {f.serviceList}
             </h4>
             <ul className="space-y-1.5 text-xs text-slate-400">
-              <li>• {language === 'zh' ? '临时安居与长者关怀' : 'Temporary Shelter & Senior Care'}</li>
-              <li>• {language === 'zh' ? '爱心餐饮与每周蔬果食品站' : '2,000+ Warm Meals & Food Pantry'}</li>
-              <li>• {language === 'zh' ? '二手车捐赠与道路急难救援' : 'Vehicle Support & Roadside Rescues'}</li>
-              <li>• {language === 'zh' ? '每周六 Zoom 心灵辅导讲座 (30+人)' : 'Saturday Zoom Counseling Seminars'}</li>
-              <li>• {language === 'zh' ? '英语会话角与生活报税协助' : 'Conversational English & Tax Clinic'}</li>
+              <li>• {language === 'zh' ? '晚餐查经' : 'Dinner Bible Study'}</li>
+              <li>• {language === 'zh' ? '心灵关怀' : 'Soul Care'}</li>
+              <li>• {language === 'zh' ? '安顿生活' : 'Life Settlement Support'}</li>
+              <li>• {language === 'zh' ? '社区慈善' : 'Community Charity'}</li>
+              <li>• {language === 'zh' ? '环球宣教' : 'Global Missions'}</li>
             </ul>
           </div>
         </div>

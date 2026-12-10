@@ -16,16 +16,16 @@ export interface MinistryItem {
   id: string;
   titleZh: string;
   titleEn: string;
-  tagZh: string;
-  tagEn: string;
+  tagZh?: string;
+  tagEn?: string;
   summaryZh: string;
   summaryEn: string;
-  detailsZh: string[];
-  detailsEn: string[];
+  detailsZh?: string[];
+  detailsEn?: string[];
   icon: string;
   image: string;
-  keyStatZh: string;
-  keyStatEn: string;
+  keyStatZh?: string;
+  keyStatEn?: string;
 }
 
 export interface GalleryItem {

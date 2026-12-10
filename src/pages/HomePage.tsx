@@ -78,8 +78,8 @@ export const HomePage: React.FC<HomePageProps> = ({ language }) => {
                   </h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
                     {language === 'zh' 
-                      ? '提供临时安居、查经聚会餐饮、出行与道路救援、英语角与生活报税、心灵关怀与周六心灵辅导。'
-                      : 'Providing emergency shelter, Bible study fellowship meals, mobility support, conversational English, tax help, and pastoral counseling.'}
+                      ? '以晚餐查经、心灵关怀、安顿生活、社区慈善与环球宣教，陪伴初到异国的朋友安顿下来、认识信仰、融入社区。'
+                      : 'Dinner Bible Study, Soul Care, Life Settlement Support, Community Charity, and Global Missions — walking with newcomers as they settle in, grow in faith, and join the community.'}
                   </p>
                 </div>
 
