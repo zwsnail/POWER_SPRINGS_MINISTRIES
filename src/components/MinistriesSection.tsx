@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { translations } from '../locales/translations';
 import { Language } from '../types';
 import { ScrollReveal } from './ScrollReveal';
@@ -10,7 +11,8 @@ import {
   Video, 
   HeartHandshake,
   Users,
-  Globe
+  Globe,
+  ArrowRight
 } from 'lucide-react';
 
 interface MinistriesSectionProps {
@@ -19,12 +21,30 @@ interface MinistriesSectionProps {
   hideHeader?: boolean;
 }
 
+const getMinistryCardId = (id: string) => `ministry-${id.replace(/_/g, '-')}`;
+
 export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
   language,
   hideHeader = false,
 }) => {
   const t = translations[language];
+  const s = t.saturdaySeminar;
+  const location = useLocation();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
+
+  useEffect(() => {
+    if (location.hash && location.hash.startsWith('#ministry-')) {
+      setSelectedFilter('all');
+      const targetId = location.hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.hash]);
 
   const getMinistryIcon = (iconName: string) => {
     switch (iconName) {
@@ -107,13 +127,17 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
           {filteredItems.map((item, idx) => {
             const itemNumber = t.ministries.items.findIndex((m) => m.id === item.id) + 1;
             const hasImage = Boolean(item.image);
+            const cardId = getMinistryCardId(item.id);
 
             return (
               <ScrollReveal
                 key={item.id}
                 delay={idx * 80}
               >
-                <div className="craft-card p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+                <div
+                  id={cardId}
+                  className="scroll-mt-24 craft-card p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center"
+                >
                   {/* Image side (only rendered when photo is provided) */}
                   {hasImage && (
                     <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`}>
@@ -145,6 +169,65 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                     <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-light">
                       {language === 'zh' ? item.summaryZh : item.summaryEn}
                     </p>
+
+                    {/* Expanded ministry highlights for ministries other than Soul Care */}
+                    {item.id !== 'soul_care' && (language === 'zh' ? item.detailsZh : item.detailsEn)?.length ? (
+                      <div className="bg-slate-50/90 rounded-[6px] p-4 sm:p-5 border border-slate-200/80">
+                        <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
+                          {(language === 'zh' ? item.detailsZh : item.detailsEn)!.map((detail, dIdx) => (
+                            <li key={dIdx} className="flex items-start gap-2.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-primary-theme shrink-0 mt-2" />
+                              <span className="leading-relaxed">{detail}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+
+                    {/* Shared Saturday Zoom Lecture detailed introduction inside Soul Care */}
+                    {item.id === 'soul_care' && (
+                      <div className="bg-slate-50/90 rounded-[6px] p-4 sm:p-5 border border-slate-200/80 space-y-3.5">
+                        <div className="space-y-1.5">
+                          <div className="text-xs sm:text-sm font-semibold text-slate-900">
+                            {s.subtitle}
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            {s.desc}
+                          </p>
+                          <ul className="space-y-1 pt-1 text-xs sm:text-sm text-slate-600">
+                            {s.features.map((feat, fIdx) => (
+                              <li key={fIdx} className="flex items-start gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-primary-theme shrink-0 mt-1.5" />
+                                <span>{feat}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="text-xs sm:text-sm text-slate-700 font-medium pt-1">
+                            {s.scheduleTime}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                          <a
+                            href={s.zoomUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary px-5 py-2.5 rounded-[6px] text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+                          >
+                            <Video className="w-4 h-4" />
+                            <span>{s.btnJoin}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-700 font-mono bg-white px-3.5 py-2 rounded-[6px] border border-slate-200/80">
+                            <span>{s.meetingIdLabel}{language === 'zh' ? '：' : ': '}<strong className="text-slate-900">{s.meetingId}</strong></span>
+                            <span className="text-slate-300 hidden sm:inline">|</span>
+                            <span>{s.passcodeLabel}{language === 'zh' ? '：' : ': '}<strong className="text-slate-900">{s.passcode}</strong></span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                   </div>
                 </div>
               </ScrollReveal>

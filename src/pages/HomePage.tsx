@@ -55,12 +55,7 @@ export const HomePage: React.FC<HomePageProps> = ({ language }) => {
       <ImpactStats language={language} />
 
       {/* 3. Saturday Zoom Pastoral Counseling Banner */}
-      <SaturdaySeminarBanner
-        language={language}
-        onJoinZoom={() => {
-          window.location.href = `mailto:peterqu@powerspring.org?subject=${encodeURIComponent(language === 'zh' ? '预约参加周六Zoom心灵辅导' : 'Request Saturday Zoom Counseling Details')}`;
-        }}
-      />
+      <SaturdaySeminarBanner language={language} />
 
       {/* 4. Classical Institutional Navigation Grid */}
       <section className="py-16 bg-slate-50/70 border-b border-slate-200/80">

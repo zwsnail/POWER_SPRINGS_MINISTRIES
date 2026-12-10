@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { translations } from '../locales/translations';
 import { Language } from '../types';
 import { APP_IMAGES } from '../assets/images';
@@ -7,18 +8,17 @@ import { ScrollReveal } from './ScrollReveal';
 
 interface SaturdaySeminarBannerProps {
   language: Language;
-  onJoinZoom: () => void;
+  onJoinZoom?: () => void;
 }
 
 export const SaturdaySeminarBanner: React.FC<SaturdaySeminarBannerProps> = ({
   language,
-  onJoinZoom,
 }) => {
   const t = translations[language];
   const s = t.saturdaySeminar;
 
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-[#091322] text-white relative overflow-hidden border-b border-slate-800">
+    <section id="saturday-lecture" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#091322] text-white relative overflow-hidden border-b border-slate-800">
       {/* Subtle ambient lighting */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-sky-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -40,15 +40,15 @@ export const SaturdaySeminarBanner: React.FC<SaturdaySeminarBannerProps> = ({
           </ScrollReveal>
 
           <ScrollReveal delay={140}>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-light text-center">
-              {s.desc}
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl font-normal text-center">
+              {s.invitation}
             </p>
           </ScrollReveal>
 
-          {/* 3 bullet features - Centered Row */}
+          {/* Schedule & Features - Centered Row */}
           <ScrollReveal delay={200}>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-2 text-xs sm:text-sm text-slate-300 font-light">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-2 text-xs sm:text-sm text-slate-300 font-light">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-theme shrink-0" />
                 <span>{s.scheduleTime}</span>
               </div>
@@ -63,17 +63,35 @@ export const SaturdaySeminarBanner: React.FC<SaturdaySeminarBannerProps> = ({
             </div>
           </ScrollReveal>
 
-          {/* Centered CTA Button */}
+          {/* Centered One-Click Zoom CTA + Meeting ID & Passcode + Cross-link */}
           <ScrollReveal delay={260}>
-            <div className="pt-2">
-              <button
-                onClick={onJoinZoom}
-                className="btn-accent px-7 py-3 rounded-xs text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-accent-theme/20 transition-all mx-auto"
+            <div className="pt-3 flex flex-col items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <a
+                  href={s.zoomUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-accent px-7 py-3 rounded-xs text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-accent-theme/20 transition-all"
+                >
+                  <Video className="w-4 h-4" />
+                  <span>{s.btnJoin}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2.5 rounded-xs bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200 font-mono">
+                  <span>{s.meetingIdLabel}{language === 'zh' ? '：' : ': '}<strong className="text-white">{s.meetingId}</strong></span>
+                  <span className="text-slate-500 hidden sm:inline">|</span>
+                  <span>{s.passcodeLabel}{language === 'zh' ? '：' : ': '}<strong className="text-white">{s.passcode}</strong></span>
+                </div>
+              </div>
+
+              <Link
+                to="/ministries#ministry-soul-care"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-accent-theme hover:underline font-medium pt-1"
               >
-                <Video className="w-4 h-4" />
-                <span>{s.btnJoin}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <span>{s.linkToSoulCare}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </ScrollReveal>
         </div>
